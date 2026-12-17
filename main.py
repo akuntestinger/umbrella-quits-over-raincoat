@@ -12,6 +12,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: exactly one line, within the 280-character cap.
+    assert "\n" not in ENTRY and 1 <= len(ENTRY) <= 280
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
